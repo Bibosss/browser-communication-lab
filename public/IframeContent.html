@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 10px;
+      }
+      p {
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 8px;
+      }
+    </style>
+    <title>Iframe Content</title>
+  </head>
+  <body>
+    <h2>Iframe Window</h2>
+    <p id="message">Waiting for message...</p>
+
+    <script>
+      window.addEventListener('message', event => {
+        document.getElementById('message').textContent = event.data.payload;
+      });
+
+      const sendToParent = () => {
+        window.parent.postMessage(
+          {
+            type: 'sayHello',
+            payload: 'Hello from Iframe',
+          },
+          '*'
+        );
+      };
+    </script>
+
+    <button onclick="sendToParent()">Send to Parent</button>
+  </body>
+</html>
